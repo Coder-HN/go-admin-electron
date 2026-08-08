@@ -1,0 +1,167 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  background: rgba(15, 23, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl);
+  -webkit-app-region: no-drag;
+}
+
+.panel {
+  position: relative;
+  width: min(420px, 100%);
+  padding: 32px 28px 28px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--titlebar-border, #e8e8e8);
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.12);
+}
+
+.btnClose {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.btnClose:hover {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.appName {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.meta {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.metaRow {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.metaRow dt {
+  margin: 0;
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.metaRow dd {
+  margin: 0;
+  color: #334155;
+}
+
+.metaValue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.metaValueMono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  word-break: break-all;
+  color: #475569;
+}
+
+.btnCheck {
+  padding: 4px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #334155;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btnCheck:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.btnCheck:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.pendingBanner {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  color: #166534;
+}
+
+.btnInstall {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btnInstall:hover:not(:disabled) {
+  background: #1e293b;
+}
+
+.btnInstall:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.hint {
+  margin: 16px 0 0;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.5;
+}

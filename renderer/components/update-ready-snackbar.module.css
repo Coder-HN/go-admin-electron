@@ -1,0 +1,230 @@
+/* 固定在窗口左下角（与侧栏对齐区域），不可拖动 */
+.dock {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  pointer-events: none;
+  animation: updateCardSlideIn 0.22s ease-out;
+}
+
+.card {
+  pointer-events: auto;
+  width: min(320px, calc(100vw - 32px));
+  padding: 14px 16px 12px;
+  background: var(--color-bg, #fff);
+  color: var(--color-text, #1a1a1a);
+  border: 1px solid var(--color-border, #e8e8e8);
+  border-radius: 12px;
+  box-shadow:
+    0 8px 28px rgba(15, 23, 42, 0.1),
+    0 2px 8px rgba(15, 23, 42, 0.06);
+  font-size: var(--font-size-sm, 13px);
+  line-height: 1.5;
+}
+
+.compactBar {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border, #e8e8e8);
+  border-radius: 999px;
+  background: var(--color-bg, #fff);
+  color: var(--color-text, #1a1a1a);
+  font-size: var(--font-size-sm, 13px);
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow:
+    0 6px 20px rgba(15, 23, 42, 0.1),
+    0 2px 6px rgba(15, 23, 42, 0.06);
+  transition: background 120ms ease, box-shadow 120ms ease;
+}
+
+.compactBar:hover {
+  background: #f8fafc;
+  box-shadow:
+    0 8px 24px rgba(15, 23, 42, 0.12),
+    0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.compactIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.compactLabel {
+  white-space: nowrap;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--font-size-md, 14px);
+  font-weight: 600;
+  color: var(--color-text, #1a1a1a);
+  letter-spacing: -0.01em;
+}
+
+.btnClose,
+.btnMinimize {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: -4px -6px 0 0;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-tertiary, #999);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.btnClose:hover,
+.btnMinimize:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--color-text-secondary, #666);
+}
+
+.message {
+  margin: 0 0 10px;
+  color: var(--color-text-secondary, #5c5c5c);
+  font-size: var(--font-size-sm, 13px);
+  line-height: 1.55;
+}
+
+.messageError {
+  color: #b91c1c;
+}
+
+.progressBlock {
+  margin-bottom: 12px;
+}
+
+.progressTrack {
+  height: 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0d9488, #14b8a6);
+  transition: width 0.25s ease;
+}
+
+.progressMeta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--color-text-tertiary, #94a3b8);
+}
+
+.linkDetails {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #0d9488;
+  font: inherit;
+  font-size: var(--font-size-sm, 13px);
+  cursor: pointer;
+  text-align: left;
+}
+
+.linkDetails:hover {
+  text-decoration: underline;
+}
+
+.releaseNotes {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  max-height: 120px;
+  overflow: auto;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  color: #475569;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btnUpdate {
+  padding: 7px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: var(--font-size-sm, 13px);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 150ms ease, opacity 150ms ease;
+}
+
+.btnUpdate:hover {
+  background: #333;
+}
+
+.btnUpdate:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.btnLater {
+  padding: 7px 4px;
+  border: none;
+  background: transparent;
+  color: var(--color-text, #1a1a1a);
+  font-size: var(--font-size-sm, 13px);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.btnLater:hover {
+  color: var(--color-text-secondary, #666);
+}
+
+@keyframes updateCardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

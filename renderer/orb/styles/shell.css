@@ -1,0 +1,76 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/**
+ * React 挂载点：必须铺满 body，使内部 flex 链能正确继承窗口高度。
+ */
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/**
+ * OrbApp 渲染的 .root 容器：负责所有布局变量与约束。
+ */
+.root {
+  --workbench-card-w: 320px;
+  --orb-workbench-target-height: 720px;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: var(--orb-stage-w, 168px);
+  min-height: var(--orb-stage-h, 180px);
+  background: transparent;
+  overflow: visible;
+  --orb-stage-w: 168px;
+  --orb-stage-h: 180px;
+  --orb-window-w: 168px;
+  --orb-pet-w: 116px;
+  --orb-pet-h: 116px;
+  --orb-pet-bottom: 14px;
+  --orb-sub-size: 42px;
+  --orb-fan-r: 72px;
+}
+
+.root.expanded {
+  background: transparent;
+}
+
+.orb-shell {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+}
+
+.root.expanded .orb-shell {
+  gap: 0;
+  position: relative;
+}
+
+.root.expanded .orb-column {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  transform: none;
+  z-index: 10;
+  height: auto;
+  width: auto;
+  flex: none;
+}

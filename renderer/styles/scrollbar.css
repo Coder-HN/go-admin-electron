@@ -1,0 +1,43 @@
+/**
+ * 细圆角滚动条：轨道透明；拇指宽度见 --scrollbar-w。
+ * Windows 需在主进程禁用 Fluent 滚动条（见 main/index.ts），否则宽度样式不生效。
+ * 依赖 tokens.css：--scrollbar-w / --scrollbar-thumb / --scrollbar-thumb-hover / --radius-full
+ */
+:root {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+.app-scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+.app-scroll-area::-webkit-scrollbar,
+#root *::-webkit-scrollbar {
+  width: var(--scrollbar-w);
+  height: var(--scrollbar-w);
+}
+
+.app-scroll-area::-webkit-scrollbar-track,
+#root *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-scroll-area::-webkit-scrollbar-thumb,
+#root *::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-full);
+  background-color: var(--scrollbar-thumb);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.app-scroll-area::-webkit-scrollbar-thumb:hover,
+#root *::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+.app-scroll-area::-webkit-scrollbar-corner,
+#root *::-webkit-scrollbar-corner {
+  background: transparent;
+}

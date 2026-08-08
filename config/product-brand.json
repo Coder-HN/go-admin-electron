@@ -1,0 +1,13 @@
+{
+  "displayName": "微光",
+  "agentName": "微光",
+  "workbenchWindowTitle": "微光 工作台",
+  "logoPublicPath": "./tray.png",
+  "logoAssetPath": "assets/tray.png",
+  "appIconPath": "assets/tray.ico",
+  "stampLine1": "FENGOU",
+  "stampLine2": "AI MATCH",
+  "packageDescription": "微光 - 桌面助手",
+  "installerTitle": "微光",
+  "installerSetupExePattern": "FengouAI_{version}_x64-setup.exe"
+}

@@ -1,0 +1,43 @@
+appId: com.fengou.ai-win
+productName: 微光
+copyright: Copyright © fengou
+directories:
+  output: out/make/nsis
+  buildResources: assets
+files:
+  - dist/**/*
+  - package.json
+  - node_modules/**/*
+extraMetadata:
+  main: dist/main/index.js
+# 托盘/窗口图标须落在 asar 外，nativeImage.createFromPath 无法读 asar 内文件
+extraResources:
+  - from: assets/tray.ico
+    to: tray.ico
+  - from: assets/tray.png
+    to: tray.png
+win:
+  target:
+    - nsis
+  # buildResources 已指向 assets/，此处相对 buildResources
+  icon: tray.ico
+  executableName: ai-win
+  artifactName: FengouAI_${version}_Setup.exe
+  # 勿开 true：winCodeSign 解压含符号链接，Windows 非管理员会失败；exe 图标由 scripts/after-pack.cjs + rcedit 写入
+  signAndEditExecutable: false
+afterPack: scripts/after-pack.cjs
+nsis:
+  installerIcon: tray.ico
+  uninstallerIcon: tray.ico
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: true
+  # electron-updater 静默升级传 --updated；安装后自动启动新版本
+  runAfterFinish: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  uninstallDisplayName: 微光
+  include: scripts/uninstall-squirrel.nsh
+publish:
+  provider: generic
+  url: http://l0.fengou206.com/desktop/ai-win/releases/win32-nsis

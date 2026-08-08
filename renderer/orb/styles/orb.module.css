@@ -1,0 +1,573 @@
+/* 悬浮球 React：聊天壳层、会话历史（模块 CSS） */
+
+/*
+ * 悬浮球聊天区样式：fengou-ai-page 使用 CSS Modules，类名带哈希；
+ * 必须用稳定的全局类名（OrbChat.tsx 中的 orb-chat-*）才能命中 DOM。
+ */
+.orbChatShell {
+  --mgz-success: #059669;
+  --mgz-success-bg: #ecfdf5;
+  --fengou-toast-top: 50px;
+}
+
+/* 透明窗体：实色底 + 描边，避免 toast 发虚 */
+.orbToastBubble {
+  font-size: 10px;
+  line-height: 1.3;
+  padding: 5px 10px;
+  font-weight: 600;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow:
+    0 10px 28px rgba(15, 23, 42, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.92) inset;
+}
+
+.orbToastBubbleSuccess {
+  color: #059669;
+  background-color: #ecfdf5;
+  border-color: rgba(5, 150, 105, 0.28);
+}
+
+.orbToastBubbleInfo {
+  color: #1d4ed8;
+  background-color: #eff6ff;
+  border-color: rgba(37, 99, 235, 0.22);
+}
+
+.orbToastBubbleWarning {
+  color: #b45309;
+  background-color: #fffbeb;
+  border-color: rgba(180, 83, 9, 0.22);
+}
+
+.orbToastBubbleDanger {
+  color: #991b1b;
+  background-color: #fef2f2;
+  border-color: rgba(153, 27, 27, 0.2);
+}
+
+.orbChatShell :global(.orb-chat-layout) {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.orbChatShell :global(.orb-chat-scroll) {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 10px 10px;
+  /* 与主窗口 fengou `.messages` 一致，中间对话区保持浅灰 */
+  background: #f5f7fa;
+}
+
+.orbChatShell :global(.orb-chat-workbench) {
+  flex-shrink: 0;
+  padding: 4px 8px 6px;
+  box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.05);
+}
+
+.orbChatShell :global(.orb-chat-input-stack) {
+  gap: 4px;
+}
+
+.orbChatShell :global(.orb-chat-thumb-strip) {
+  margin-bottom: 6px;
+  padding: 2px 0;
+  gap: 8px;
+}
+
+.orbChatShell :global(.orb-chat-thumb-strip) > :global(li) {
+  width: 64px;
+}
+
+.orbChatShell :global(.orb-chat-thumb-strip > li > div:first-child) {
+  width: 64px;
+  height: 64px;
+}
+
+.orbChatShell :global(.orb-chat-thumb-strip > li > div:nth-child(2)) {
+  margin-top: 2px;
+}
+
+.orbChatShell :global(.orb-chat-analyze-bar) {
+  margin-bottom: 6px;
+  padding-top: 4px;
+}
+
+.orbChatShell :global(.orb-chat-compose) {
+  margin-top: 2px;
+}
+
+.orbChatShell :global(.orb-chat-compose-box) {
+  padding: 4px 8px;
+}
+
+.orbChatShell :global(.orb-chat-textarea) {
+  min-height: 32px;
+  max-height: 72px;
+  padding: 5px 0;
+  font-size: 13px;
+}
+
+.orbChatShell :global(button[title='添加截图']) {
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+}
+
+.orbChatShell :global(button[aria-label='分析']) {
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+}
+
+.orbChatShell :global(.orb-chat-empty) {
+  padding: 20px 12px;
+}
+
+.orbChatShell :global(.orb-chat-empty-title) {
+  margin-top: var(--space-sm);
+}
+
+/* 悬浮球：AI 回答区 compact（命中 fengou-ai-page CSS Modules 类名片段） */
+.orbChatShell :global(.orb-chat-messages) :global([class*='msgAiName']) {
+  font-size: 12px;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='msgAiTime']) {
+  font-size: 10px;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='aiBodyPanel']) {
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 8px 10px;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='aiKvLabel']) {
+  font-size: 12px;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='aiKvValue']) {
+  font-size: 13px;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='xhsPosterCard']) {
+  padding: 12px 14px;
+  border-radius: 12px;
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='xhsMainTitle']) {
+  font-size: 20px;
+  margin: 10px 0 8px;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='xhsSubtitle']) {
+  font-size: 12px;
+  margin: 0 0 16px;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='xhsHeaderBadge']) {
+  font-size: 11px;
+  padding: 3px 10px;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='xhsFocusInsightText']) {
+  font-size: 13px;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='xhsDialogueText']) {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='xhsCardHeadTitle']) {
+  font-size: 13px;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='xhsCardBodyBox']) {
+  font-size: 13px;
+  line-height: 1.5;
+  min-height: 72px;
+  padding: 10px 12px;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='xhsCritiqueList']) {
+  font-size: 12px;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='xhsInsightTitle']) {
+  font-size: 13px;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='xhsInsightList']) {
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='xhsCardsGrid']) {
+  gap: 0.65rem;
+  margin-bottom: 0.65rem;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='emptyFollowupPanel']) {
+  padding: 14px 12px;
+  border-radius: 16px;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='emptyFollowupTitle']) {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='emptyFollowupSummary']),
+.orbChatShell :global(.orb-chat-messages) :global([class*='emptyFollowupSummaryFallback']) {
+  font-size: 13px;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='emptyFollowupHint']) {
+  font-size: 11px;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='analyzeWorkingLabel']) {
+  font-size: 12px;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='analyzePct']) {
+  font-size: 13px;
+}
+
+.orbChatShell :global(.orb-chat-messages) :global([class*='analyzeStepCaption']) {
+  font-size: 12px;
+}
+
+.orbWorkbenchCardInner {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.orbChatViewport {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 会话历史：与新会话共用同一 viewport 高度，内容自上而下排列，底部留白不拉伸卡片 */
+.orbHistoryWrap {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* 与 `.orb-chat-scroll` / 主窗口 `.messages` 浅灰一致 */
+  background: #f5f7fa;
+}
+
+.orbHistoryList {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.orbHistoryList::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* 审计行固定 76px 高；每页条数见 config `fengouSessionRecordPageSize`（6 条时自然高度 = 6×76 + 5×gap + track 上下 padding）。
+ * 勿给本轨道设大于父级的 min-height，否则在悬浮球卡片里会顶破灰区；裁切由 overflow:hidden 完成、不出现滚动条。 */
+.orbHistoryListTrack {
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.orbHistoryListTrack::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* 仅包裹当前页审计行；行高固定，不因剩余高度被拉长（见 .orbHistoryRow flex-basis） */
+.orbHistoryPage {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 4px;
+}
+
+.orbHistoryFooter {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  background: #fff;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.orbHistoryCount {
+  flex-shrink: 0;
+}
+
+.orbHistoryPager {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.orbHistoryPagerBtn {
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #f9fafb;
+  font-size: 11px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.orbHistoryPagerBtn:hover:not(:disabled) {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.2);
+}
+
+.orbHistoryPagerBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.orbHistoryPagerMeta {
+  font-variant-numeric: tabular-nums;
+  color: #94a3b8;
+  min-width: 4.5rem;
+  text-align: center;
+}
+
+.orbHistoryEmpty {
+  flex: 0 0 auto;
+  margin: auto;
+  text-align: center;
+  padding: 40px 20px;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.orbHistorySectionLabel {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.03em;
+  padding: 6px 2px 2px;
+}
+
+.orbHistoryHint {
+  flex: 0 0 auto;
+  margin: 0;
+  font-size: 12px;
+  color: #94a3b8;
+  padding: 2px 0 6px;
+}
+
+.orbHistoryRow {
+  flex: 0 0 76px;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: #fff;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.orbHistoryRow:hover {
+  border-color: rgba(99, 102, 241, 0.28);
+}
+
+.orbHistoryRowActive {
+  border-color: #ec4899;
+  background: #fdf2f8;
+}
+
+.orbHistoryPinBtn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-top: 2px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.orbHistoryPinBtn:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #475569;
+}
+
+.orbHistoryPinIconOn {
+  color: #2563eb;
+}
+
+.orbHistoryMainHit {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+}
+
+.orbHistoryActions {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+}
+
+.orbHistoryIconBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.orbHistoryIconBtn:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #334155;
+}
+
+/* 固定高度条目：多行不足时留白，不随列表区被拉伸 */
+.orbHistoryItem {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  height: 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.orbHistoryItem:hover {
+  border-color: rgba(99, 102, 241, 0.3);
+  background: #fdf2f8;
+}
+
+.orbHistoryItemActive {
+  border-color: #ec4899;
+  background: #fdf2f8;
+  box-shadow: 0 2px 8px rgba(236, 72, 153, 0.1);
+}
+
+.orbHistoryItemMain {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 0;
+}
+
+.orbHistoryItemTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2937;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.orbHistoryItemTime {
+  font-size: 11px;
+  color: #9ca3af;
+  flex-shrink: 0;
+}
+
+.orbHistoryItemPreview {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #6b7280;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  word-break: break-word;
+}

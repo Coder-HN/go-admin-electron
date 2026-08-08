@@ -1,0 +1,18 @@
+:root {
+  --pink-deep: #c2185b;
+  --pink-mid: #ff4d8d;
+  --pink-light: #ff7eb3;
+  --white-90: rgba(255, 255, 255, 0.92);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

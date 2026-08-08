@@ -1,0 +1,52 @@
+/**
+ * 萌宠视口 / Canvas（主窗样式弹窗与悬浮球共用；由 OrbPet.tsx 引入）
+ */
+
+.orb-pet-viewport {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orb-pet-lottie__stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  transform-origin: center bottom;
+}
+
+.orb-pet-lottie__stage[data-orb-pet-anchor='center'] {
+  align-items: center;
+  transform-origin: center center;
+}
+
+.orb-pet-lottie__container {
+  width: 100%;
+  height: 100%;
+}
+
+/* 悬浮球主球：与预览一样给视口明确像素尺寸，避免透明窗首帧 0×0 */
+.orb-main--pet .orb-pet-viewport {
+  width: var(--orb-pet-w, 116px);
+  height: var(--orb-pet-h, 116px);
+}
+
+.orb-pet-lottie__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.orb-pet-lottie__stage > div,
+.orb-pet-lottie__stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}

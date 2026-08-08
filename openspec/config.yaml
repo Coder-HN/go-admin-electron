@@ -1,0 +1,61 @@
+schema: spec-driven
+
+context: |
+  语言：中文（简体）
+  所有产出物（proposal / specs / design / tasks）必须用简体中文撰写。
+  技术标识、文件路径、IPC 通道名、命令与代码示例保持英文原文。
+
+  产品：微光桌面端 — Electron 客户端框架（登录壳、主窗口、悬浮球、工作台占位）。
+  认证对接同级 go-admin-master（Ticket SSO + getinfo）；不再包含话术分析 / 会议助手业务。
+
+  技术栈：
+  - Electron + TypeScript + React + Vite
+  - 单元测试：Vitest（`npm test`）
+  - 打包发版：NSIS，`npm run make` / `npm run publish:release`
+
+  进程分层（shared 不得依赖 Electron）：
+  - main/          — 主进程（窗口、ipc、services、托盘）
+  - preload/       — 各窗口 window.* API 桥接（login / chat / orb / orb-workbench）
+  - renderer/      — 各窗口 React UI
+  - shared/        — 主进程/preload/渲染进程共用的纯类型与纯函数；禁止 Electron 依赖
+  - config/        — 接口地址、窗口尺寸、orbLayout、更新源（`config/default.ts`）
+
+  窗口：
+  - login → chat（主窗口壳）→ orb（悬浮球）→ orb-workbench（球旁工作台壳）
+  - 托盘切换悬浮球显隐；登出关闭主窗口+悬浮球并回到登录
+
+  openspec/specs/ 领域：
+  - auth     — go-admin Ticket SSO、JWT 会话、登出、getinfo
+  - orb      — 悬浮球、萌宠/菜单、工作台显隐与定位（无话术分析）
+  - release  — 自动更新（打包 Win32）、发版 staging 约定
+
+  常见改动入口：
+  - 后端接口 / 登录地址     → config/default.ts（默认 local: http://localhost:8000）
+  - 主窗口界面             → renderer/App.tsx、renderer/layout/、renderer/chat/ChatView.tsx
+  - 悬浮球交互             → renderer/orb/、main/windows/orb.ts、config/default.ts（orbLayout）
+  - 自动更新               → main/services/app/app-updater.ts
+  - IPC 类型契约           → shared/types/ipc.ts、shared/types/orb-preload.ts
+
+  约定：
+  - 优先扩展现有 IPC 通道与 shared 助手，避免平行再造一套路径
+  - 变更范围尽量小；存量项目不要为修小问题发明全新架构
+  - README.md 是人读上手地图；OpenSpec specs 是 AI coding 的行为真源
+  - 联调依赖 go-admin-master（Ticket SSO）；契约见该仓库 openspec/specs/ticket-sso
+
+rules:
+  proposal:
+    - 必须包含「非目标（Non-goals）」小节
+    - 标明影响层：main / preload / renderer / shared / config
+    - 点名主要涉及的 openspec/specs/ 领域
+    - 优先最小改动，并保留现有窗口与 IPC 契约
+  specs:
+    - 使用 Requirement + Scenario，场景用 Given/When/Then
+    - 优先对现有领域做 MODIFIED/ADDED delta，不要整域重写
+    - 代码入口可写在说明里，不要当成需求正文堆实现细节
+  design:
+    - 遵守 main / renderer / shared 边界
+    - 写明跨窗口影响（登录壳、悬浮球显隐）
+  tasks:
+    - 按进程边界拆分任务（main / preload / renderer / shared / tests）
+    - 每项任务小到可独立验证
+    - 行为变更时包含验证步骤（手工路径或 npm test）
