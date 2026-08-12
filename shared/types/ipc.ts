@@ -9,6 +9,8 @@ export const IPC_CHANNELS = {
   AUTH_LOGIN: 'auth:login',
   AUTH_LOGOUT: 'auth:logout',
   AUTH_GET_USER: 'auth:get-user',
+  /** 工作台快捷提问 → go-admin agent/chat */
+  AUTH_AGENT_CHAT: 'auth:agent-chat',
 
   /** 登录窗在收到 login-success 后调用：关闭登录页并创建主窗口与悬浮球 */
   APP_LOGIN_COMPLETE: 'app:login-complete',

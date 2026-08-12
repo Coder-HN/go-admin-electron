@@ -54,6 +54,14 @@ export const loginPollTimeoutMs = 300000
 export const userInfoApi = `${BASE_URL}/api/v1/getinfo`
 export const authTokenPersistDays = 30
 
+/** Agent 快捷提问（经控制面，勿直连 mini-agent） */
+export const agentChatApi = `${BASE_URL}/api/v1/agent/chat`
+/** Web 会话轨迹页（可选外链；空则 UI 不展示入口） */
+export const webSessionTrailBase =
+  ENV === 'local'
+    ? 'http://localhost:9528/agent/session-trail'
+    : ''
+
 export const display = {
   fallback: {
     x: 0,

@@ -1212,3 +1212,120 @@ button.workbench-thumb-img-wrap:focus-visible {
   border: 1px solid var(--titlebar-border, #e0e0e0);
   background: var(--titlebar-bg, #f5f5f5);
 }
+
+/* M4 快捷提问 */
+.orb-quick-ask {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: 12px 14px 14px;
+  box-sizing: border-box;
+  gap: 10px;
+}
+
+.orb-quick-ask-messages {
+  flex: 1 1 auto;
+  min-height: 120px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.orb-quick-ask-empty {
+  margin: auto;
+  text-align: center;
+  color: #666;
+}
+
+.orb-quick-ask-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #999;
+  line-height: 1.4;
+}
+
+.orb-quick-ask-bubble {
+  max-width: 92%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.orb-quick-ask-bubble.is-user {
+  align-self: flex-end;
+  background: #e8f1ff;
+  color: #1a1a1a;
+}
+
+.orb-quick-ask-bubble.is-ai {
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid #e6e6e6;
+}
+
+.orb-quick-ask-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #666;
+}
+
+.orb-quick-ask-meta code {
+  font-size: 11px;
+  word-break: break-all;
+}
+
+.orb-quick-ask-link {
+  border: none;
+  background: none;
+  color: #1677ff;
+  cursor: pointer;
+  padding: 0;
+  font-size: 12px;
+}
+
+.orb-quick-ask-error {
+  font-size: 12px;
+  color: #cf1322;
+}
+
+.orb-quick-ask-compose {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.orb-quick-ask-textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 64px;
+  box-sizing: border-box;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.orb-quick-ask-send {
+  align-self: flex-end;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  background: #1677ff;
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.orb-quick-ask-send:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

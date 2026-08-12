@@ -24,6 +24,11 @@ export interface OrbPreloadAPI {
   startTicketLogin: () => Promise<{ ok?: boolean; message?: string } | null>
   fetchUserProfile: () => Promise<UserProfileResult | null>
   logout: () => Promise<void>
+  /** 经控制面 Agent 聊天；渲染层不持有 JWT */
+  agentChat: (payload: {
+    message: string
+    session_id?: string
+  }) => Promise<AgentChatResult | null>
   onLoginSuccess: (callback: (token: string) => void) => () => void
   onLoginLogout: (callback: () => void) => () => void
   notifyOrbPetStyleChanged: (styleId: string) => void
@@ -41,3 +46,17 @@ export interface UserProfileResult {
   avatar?: string
   message?: string
 }
+
+/** 工作台快捷提问结果（经 go-admin agent/chat） */
+export type AgentChatResult =
+  | {
+      ok: true
+      session_id: string
+      reply: string
+      tool_names_called?: string[]
+    }
+  | {
+      ok: false
+      message: string
+      loggedIn?: boolean
+    }

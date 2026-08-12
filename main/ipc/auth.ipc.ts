@@ -1,6 +1,6 @@
 import { ipcMain } from 'electron'
 import { IPC_CHANNELS } from '@shared/types/ipc'
-import { fetchUserProfile, logoutDeskSession } from '../services/auth/desk-auth'
+import { fetchUserProfile, logoutDeskSession, postAgentChat } from '../services/auth/desk-auth'
 import { startTicketLoginFlow } from '../services/auth/ticket-login'
 import { enterMainShellAfterLogin, returnToLoginShell } from '../services/app/app-shell'
 
@@ -13,6 +13,14 @@ export function registerAuthIpc(): void {
     returnToLoginShell()
     return { ok: true }
   })
+  ipcMain.handle(
+    IPC_CHANNELS.AUTH_AGENT_CHAT,
+    (_e, payload: { message?: string; session_id?: string } | undefined) =>
+      postAgentChat({
+        message: String(payload?.message || ''),
+        session_id: payload?.session_id,
+      }),
+  )
   ipcMain.handle(IPC_CHANNELS.APP_LOGIN_COMPLETE, () => {
     enterMainShellAfterLogin()
     return { ok: true }

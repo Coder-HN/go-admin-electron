@@ -27,6 +27,8 @@ contextBridge.exposeInMainWorld('orbAPI', {
   startTicketLogin: () => ipcRenderer.invoke(IPC_CHANNELS.AUTH_LOGIN),
   fetchUserProfile: () => ipcRenderer.invoke(IPC_CHANNELS.AUTH_GET_USER),
   logout: () => ipcRenderer.invoke(IPC_CHANNELS.AUTH_LOGOUT),
+  agentChat: (payload: { message: string; session_id?: string }) =>
+    ipcRenderer.invoke(IPC_CHANNELS.AUTH_AGENT_CHAT, payload),
   onLoginSuccess: (callback: (token: string) => void) => {
     const fn = (_event: Electron.IpcRendererEvent, token: string) => callback(token)
     ipcRenderer.on('login-success', fn)

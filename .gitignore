@@ -3,7 +3,11 @@ dist/
 out/
 *.tsbuildinfo
 .env
+.env.*
+!.env.example
+*.exe
 *.log
+coverage/
 .DS_Store
 Thumbs.db
 # JetBrains / IDE（含 workspace.xml 等本地状态，不提交）

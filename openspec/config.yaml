@@ -5,8 +5,8 @@ context: |
   所有产出物（proposal / specs / design / tasks）必须用简体中文撰写。
   技术标识、文件路径、IPC 通道名、命令与代码示例保持英文原文。
 
-  产品：微光桌面端 — Electron 客户端框架（登录壳、主窗口、悬浮球、工作台占位）。
-  认证对接同级 go-admin-master（Ticket SSO + getinfo）；不再包含话术分析 / 会议助手业务。
+  产品：微光桌面端 — Electron 客户端框架（登录壳、主窗口、悬浮球、工作台快捷提问）。
+  认证对接同级 go-admin-master（Ticket SSO + getinfo）；Agent 经控制面 POST /api/v1/agent/chat，不直连 mini-agent。
 
   技术栈：
   - Electron + TypeScript + React + Vite
@@ -26,7 +26,7 @@ context: |
 
   openspec/specs/ 领域：
   - auth     — go-admin Ticket SSO、JWT 会话、登出、getinfo
-  - orb      — 悬浮球、萌宠/菜单、工作台显隐与定位（无话术分析）
+  - orb      — 悬浮球、萌宠/菜单、工作台显隐与定位；工作台快捷提问挂 agent/chat
   - release  — 自动更新（打包 Win32）、发版 staging 约定
 
   常见改动入口：
